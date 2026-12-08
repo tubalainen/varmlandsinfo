@@ -6,6 +6,11 @@ Formatet följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och pr
 
 ## [Unreleased]
 
+### Säkerhet
+- pip tas bort ur imagen efter installationen av beroendena. Basimagens pip 25.0.1 hade kända sårbarheter
+  (CVE-2025-8869, CVE-2026-13346, CVE-2026-3219, CVE-2026-6357, CVE-2026-8643, CVE-2026-1703), och appen använder
+  inte pip när den körs (#124).
+
 ## [0.36.4] - 2026-12-08
 
 ### Säkerhet

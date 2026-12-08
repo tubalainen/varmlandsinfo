@@ -125,7 +125,8 @@ så att den ersätter adressen med besökarens (`real_ip_header`), annars räkna
 - **Containern** (`docker-compose.yaml`) startar med `no-new-privileges`, utan andra capabilities än de som
   entrypointen behöver för att ge `/data` rätt ägare och byta till `PUID:PGID`, och med skrivskyddat filsystem utom
   `/data` och `/tmp`. Appen själv kör som vanlig användare utan några capabilities. Varje bygge av imagen får
-  Debians säkerhetsuppdateringar, även när basimagen inte hunnit byggas om.
+  Debians säkerhetsuppdateringar, även när basimagen inte hunnit byggas om. pip tas bort ur imagen efter
+  installationen av beroendena, eftersom appen inte behöver den när den körs (#124).
 - **Säkerhetskontroll varje vecka** (flödet *Säkerhetskontroll*): `pip-audit` kontrollerar de låsta
   Python-beroendena och Trivy den publicerade imagen mot kända sårbarheter. Rött betyder att något behöver
   uppdateras, oftast räcker en ny release. Kontrollen stoppar aldrig en release. Sårbarheter rapporteras enligt

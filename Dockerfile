@@ -13,7 +13,9 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 # Låsta versioner av alla beroenden (constraints.txt), även indirekta
 COPY app/requirements.txt app/constraints.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
+# pip behövs bara vid bygget och tas sedan bort, så att dess sårbarheter inte finns i den körande containern (#124)
+RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt \
+ && pip uninstall -y pip
 
 COPY app/ .
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
