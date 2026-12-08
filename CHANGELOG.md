@@ -6,6 +6,13 @@ Formatet följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och pr
 
 ## [Unreleased]
 
+### Säkerhet
+- Ny image med Debians rättningar av OpenSSL (CVE-2026-107494, CVE-2026-124709) och zstd (CVE-2026-124851), som
+  *Säkerhetskontroll* hittade i v0.36.3 30 november och 7 december (#122).
+
+### Rättat
+- Scalateaterns tester fallerade efter 26 november, eftersom de räknade passerade datum från i dag (#123).
+
 ## [0.36.3] - 2026-11-23
 
 ### Säkerhet
