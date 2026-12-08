@@ -89,9 +89,9 @@ aktuella när något ändras.
   och lista, `calendar.js` kalendern, `chat.js` Fråga AI, `about.js` Om applikationen och `icons.js`
   SVG-ikonerna. Nya funktioner ska beskrivas på sidan Om applikationen (`about.js`)
 
-## Återuppta arbetet (senast uppdaterat 2026-12-08, efter v0.36.4)
+## Återuppta arbetet (senast uppdaterat 2026-12-08, efter v0.36.5)
 
-Läs detta först i en ny session. Senaste releasen är **v0.36.4**. Allt är pushat till `main`, CI och Docker-bygget är
+Läs detta först i en ny session. Senaste releasen är **v0.36.5**. Allt är pushat till `main`, CI och Docker-bygget är
 gröna och det finns inga andra grenar eller öppna PR:er.
 
 - **Säkerhetsanalysen är klar** (2026-09-30, v0.30.0–v0.30.3, `docs/sakerhet.md` med status per paket). Åtta
@@ -109,7 +109,9 @@ gröna och det finns inga andra grenar eller öppna PR:er.
   Kommunerna (#79, v0.28.0), bara kommuner i filtret Kommun (#81, v0.28.1), arkitekturbilden med 13 källor och
   aktuella kodhänvisningar (#80, v0.28.2), källan Handboll och arkitekturbilden med 14 källor (#82, v0.29.0) och
   skärmdumparna med Handboll (#83).
-- **Inte släppt:** inget. v0.36.4 (2026-12-08) innehåller en ny image med Debians rättningar av OpenSSL
+- **Inte släppt:** inget. v0.36.5 (2026-12-08) tar bort pip ur imagen efter installationen (#124): basimagens pip
+  hade sex kända sårbarheter (MEDIUM/LOW, syns inte i *Säkerhetskontroll*, som bara larmar på HIGH/CRITICAL). Trivy
+  mot 0.36.5 på alla allvarlighetsgrader: 0 fynd. v0.36.4 (2026-12-08) innehåller en ny image med Debians rättningar av OpenSSL
   (CVE-2026-107494, CVE-2026-124709) och zstd (CVE-2026-124851), som *Säkerhetskontroll* hittade 30 november och
   7 december (#122, Trivy mot 0.36.4: 0 fynd), och Scalateaterns tester, som fallerade efter 26 november eftersom
   `common.today` inte var låst (#123: tester med fasta datum ska låsa både källans och `common`s `today`). v0.36.3 (2026-11-23) innehåller opentelemetry-api 1.45.2 (CVE-2026-126360, ReDoS), som
@@ -408,6 +410,10 @@ kalender, och SBF har redan rallyna. LoTS och Svemo är ASP.NET/Telerik:
   går att läsa (#120). Ett lag som åkt ur en cup har bara spelade matcher bland de kommande (utan `kickoff`, med
   `hasResult: true`), och de räknas inte som fel i `profixio.parse_checked`. Seriesidorna har också lagen som JSON i
   `<script id="competition-search-index">` (`profixio._search_index`), skripten tas bort innan länkarna läses.
+- **Säkerhetskontroll kan inte startas eller köras om från molnmiljön** (403 på dispatch och rerun). Kör samma
+  kontroller lokalt (pip-audit 2.10.1 och Trivy 0.74.0 mot den publicerade imagen), eller be användaren starta flödet.
+  "Alla kända brister": kör Trivy utan `--severity` (bara `--ignore-unfixed`). Användarens server går inte att nå
+  härifrån: omstart (`docker compose pull && docker compose up -d`) gör användaren.
 - **Docker går att köra i molnmiljön** (#91): starta daemonen med `(timeout 1800 dockerd > <scratchpad>/dockerd.log 2>&1 &)`.
   `docker pull` fungerar genom proxyn (Docker Hub kan svara 429, använd då ghcr.io, t.ex.
   `ghcr.io/aquasecurity/trivy`). Containrar når inte internet, så appen i en container belastar aldrig källorna.
