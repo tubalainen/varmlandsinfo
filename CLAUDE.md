@@ -89,9 +89,9 @@ aktuella när något ändras.
   och lista, `calendar.js` kalendern, `chat.js` Fråga AI, `about.js` Om applikationen och `icons.js`
   SVG-ikonerna. Nya funktioner ska beskrivas på sidan Om applikationen (`about.js`)
 
-## Återuppta arbetet (senast uppdaterat 2026-11-23, efter v0.36.3)
+## Återuppta arbetet (senast uppdaterat 2026-12-08, efter v0.36.4)
 
-Läs detta först i en ny session. Senaste releasen är **v0.36.3**. Allt är pushat till `main`, CI och Docker-bygget är
+Läs detta först i en ny session. Senaste releasen är **v0.36.4**. Allt är pushat till `main`, CI och Docker-bygget är
 gröna och det finns inga andra grenar eller öppna PR:er.
 
 - **Säkerhetsanalysen är klar** (2026-09-30, v0.30.0–v0.30.3, `docs/sakerhet.md` med status per paket). Åtta
@@ -109,7 +109,10 @@ gröna och det finns inga andra grenar eller öppna PR:er.
   Kommunerna (#79, v0.28.0), bara kommuner i filtret Kommun (#81, v0.28.1), arkitekturbilden med 13 källor och
   aktuella kodhänvisningar (#80, v0.28.2), källan Handboll och arkitekturbilden med 14 källor (#82, v0.29.0) och
   skärmdumparna med Handboll (#83).
-- **Inte släppt:** inget. v0.36.3 (2026-11-23) innehåller opentelemetry-api 1.45.2 (CVE-2026-126360, ReDoS), som
+- **Inte släppt:** inget. v0.36.4 (2026-12-08) innehåller en ny image med Debians rättningar av OpenSSL
+  (CVE-2026-107494, CVE-2026-124709) och zstd (CVE-2026-124851), som *Säkerhetskontroll* hittade 30 november och
+  7 december (#122, Trivy mot 0.36.4: 0 fynd), och Scalateaterns tester, som fallerade efter 26 november eftersom
+  `common.today` inte var låst (#123: tester med fasta datum ska låsa både källans och `common`s `today`). v0.36.3 (2026-11-23) innehåller opentelemetry-api 1.45.2 (CVE-2026-126360, ReDoS), som
   *Säkerhetskontroll* hittade 16 och 23 november (#121). v0.36.2 (2026-11-09) innehåller rättningen av Handboll, som stod som fel: IF Hellton
   Karlstad har åkt ur Svenska cupen (dam), och lagets cupschema med bara spelade matcher stoppade hela källan (#120).
   v0.36.1 (2026-11-09) innehåller en ny image med Debians rättningar av apt och zlib1g
